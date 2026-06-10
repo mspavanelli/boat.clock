@@ -4,7 +4,6 @@ const survivalMessages = [
   'A CLT ainda não venceu o espírito humano.',
   'Respira. Falta pouco para o sofá reconhecer seu talento.',
   'Você está indo bem. O café também está tentando.',
-  'Hoje a produtividade veio com glitter emocional.',
   'Cada minuto vencido é uma micro férias conquistada.',
   'O expediente passa. A dignidade fica.',
 ];

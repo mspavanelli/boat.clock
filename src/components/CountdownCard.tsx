@@ -1,6 +1,6 @@
 import { StatusBadge } from './StatusBadge';
 import type { WorkStatus } from '../utils/time';
-import { formatDuration } from '../utils/time';
+import { formatDurationHoursMinutes } from '../utils/time';
 
 type CountdownCardProps = {
   status: WorkStatus;
@@ -9,55 +9,104 @@ type CountdownCardProps = {
 };
 
 export function CountdownCard({ status, message, onNewMessage }: CountdownCardProps) {
-  const countdown = status.remaining ? formatDuration(status.remaining) : '00h 00min 00s';
-  const headline = getHeadline(status);
+  const mainLabel =
+    status.phase === 'working' && status.remaining
+      ? formatDurationHoursMinutes(status.remaining)
+      : 'Liberdade!';
+  const milestone = status.nextMilestone.toUpperCase();
 
   return (
-    <main className="relative z-10 w-full max-w-2xl rounded-[2rem] border border-white/70 bg-white/75 p-6 shadow-2xl shadow-rose-200/40 backdrop-blur-xl sm:p-8">
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose-500">
-            Contador da Liberdade
-          </p>
-          <h1 className="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">{headline}</h1>
-        </div>
+    <main className="boat-card">
+      <header className="boat-card__header">
+        <h1>BoatClock</h1>
+        <p>Contagem oficial para a liberdade</p>
+      </header>
+
+      <div className="boat-card__badge">
         <StatusBadge phase={status.phase} mode={status.mode} />
       </div>
 
-      <section className="rounded-[1.5rem] bg-gradient-to-br from-rose-50 via-white to-sky-50 p-5 text-center shadow-inner sm:p-7">
-        <p className="text-sm font-semibold text-slate-500">{status.targetLabel}</p>
-        <div className="my-4 font-mono text-4xl font-black text-slate-950 sm:text-6xl">
-          {countdown}
-        </div>
-        <p className="mx-auto max-w-xl text-lg font-medium leading-relaxed text-slate-700">
-          {message}
-        </p>
+      <section className="boat-card__countdown">
+        <p>{mainLabel}</p>
       </section>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
-        <div className="rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-lg shadow-slate-300/40">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose-200">
-            Próximo marco
-          </p>
-          <p className="mt-1 text-base font-bold">{status.nextMilestone}</p>
-        </div>
+      <section className="boat-card__milestone">
+        <MilestoneIcon />
+        <p>{milestone}</p>
+      </section>
 
-        <button
-          className="rounded-2xl bg-rose-500 px-5 py-3 text-sm font-black text-white shadow-lg shadow-rose-300/60 transition hover:-translate-y-0.5 hover:bg-rose-600 focus:outline-none focus:ring-4 focus:ring-rose-200 active:translate-y-0"
-          type="button"
-          onClick={onNewMessage}
-        >
-          me dá uma frase de sobrevivência
-        </button>
-      </div>
+      <blockquote className="boat-card__quote">
+        "{message}"
+      </blockquote>
+
+      <button
+        className="boat-card__button"
+        type="button"
+        onClick={onNewMessage}
+        aria-label="Outra frase de sobrevivência"
+      >
+        <span>
+          Outra frase de
+          <br />
+          sobrevivência
+        </span>
+        <RefreshIcon />
+      </button>
     </main>
   );
 }
 
-function getHeadline(status: WorkStatus): string {
-  if (status.phase === 'weekend') return 'Folga oficial detectada';
-  if (status.phase === 'before-work') return 'Ainda não começou';
-  if (status.phase === 'after-work') return 'Liberdade cantou';
-  if (status.mode === 'presencial') return 'Coragem presencial em curso';
-  return 'Pantufa produtiva em curso';
+function MilestoneIcon() {
+  return (
+    <svg
+      className="boat-card__milestone-icon"
+      width="15"
+      height="15"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 14V3.5A1.5 1.5 0 0 1 6.5 2h3A1.5 1.5 0 0 1 11 3.5V14"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M3.5 14h9M7 6h.01M7 9h.01"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function RefreshIcon() {
+  return (
+    <svg
+      className="boat-card__refresh-icon"
+      width="12"
+      height="12"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M12.5 5.25A5 5 0 1 0 13 8"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12.5 2.5v2.75H9.75"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }

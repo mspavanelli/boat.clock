@@ -131,14 +131,21 @@ export function formatDuration(parts: TimeParts): string {
   return chunks.join(' ');
 }
 
+export function formatDurationHoursMinutes(parts: TimeParts): string {
+  const totalMinutes = Math.ceil(parts.totalMs / 60000);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+
+  return `${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}min`;
+}
+
 export function getWorkStatus(now: Date): WorkStatus {
   const mode = getWorkMode(now);
   const phase = getDayPhase(now);
   const nextWorkStart = getNextWorkStart(now);
   const nextWorkMode = getWorkMode(nextWorkStart) as Exclude<WorkMode, 'folga'>;
 
-  const target =
-    phase === 'working' ? endOfWork(now) : phase === 'before-work' ? startOfWork(now) : null;
+  const target = phase === 'working' ? endOfWork(now) : null;
 
   const nextMilestone =
     phase === 'working'
@@ -148,9 +155,7 @@ export function getWorkStatus(now: Date): WorkStatus {
   const targetLabel =
     phase === 'working'
       ? `Saída às ${formatClock(endOfWork(now))}`
-      : phase === 'before-work'
-        ? `Entrada às ${formatClock(startOfWork(now))}`
-        : 'Sem contagem ativa';
+      : 'Liberdade fora do expediente';
 
   return {
     now,
