@@ -139,6 +139,14 @@ export function formatDurationHoursMinutes(parts: TimeParts): string {
   return `${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}min`;
 }
 
+export function formatDurationDigital(parts: TimeParts): string {
+  return [
+    String(parts.hours).padStart(2, '0'),
+    String(parts.minutes).padStart(2, '0'),
+    String(parts.seconds).padStart(2, '0'),
+  ].join(':');
+}
+
 export function getWorkStatus(now: Date): WorkStatus {
   const mode = getWorkMode(now);
   const phase = getDayPhase(now);

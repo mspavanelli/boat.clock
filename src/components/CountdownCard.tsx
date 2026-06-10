@@ -1,6 +1,6 @@
 import { StatusBadge } from './StatusBadge';
 import type { WorkStatus } from '../utils/time';
-import { formatDurationHoursMinutes } from '../utils/time';
+import { formatDurationDigital } from '../utils/time';
 
 type CountdownCardProps = {
   status: WorkStatus;
@@ -9,10 +9,9 @@ type CountdownCardProps = {
 };
 
 export function CountdownCard({ status, message, onNewMessage }: CountdownCardProps) {
-  const mainLabel =
-    status.phase === 'working' && status.remaining
-      ? formatDurationHoursMinutes(status.remaining)
-      : 'Liberdade!';
+  const remaining = status.phase === 'working' ? status.remaining : null;
+  const isWorking = Boolean(remaining);
+  const mainLabel = remaining ? formatDurationDigital(remaining) : 'Liberdade!';
   const milestone = status.nextMilestone.toUpperCase();
 
   return (
@@ -27,7 +26,9 @@ export function CountdownCard({ status, message, onNewMessage }: CountdownCardPr
       </div>
 
       <section className="boat-card__countdown">
-        <p>{mainLabel}</p>
+        <p className={isWorking ? 'boat-card__countdown-value is-digital' : 'boat-card__countdown-value'}>
+          {mainLabel}
+        </p>
       </section>
 
       <section className="boat-card__milestone">

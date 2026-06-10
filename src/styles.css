@@ -45,6 +45,38 @@ svg {
   width: 100%;
 }
 
+.confetti {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 5;
+}
+
+.confetti__piece {
+  animation: confetti-fall var(--confetti-duration) linear infinite;
+  animation-delay: var(--confetti-delay);
+  background: var(--confetti-color);
+  border-radius: 2px;
+  height: calc(var(--confetti-size) * 1.6);
+  left: var(--confetti-left);
+  opacity: 0.9;
+  position: absolute;
+  top: -32px;
+  transform: translate3d(0, 0, 0) rotate(var(--confetti-rotate));
+  width: var(--confetti-size);
+}
+
+.confetti__piece:nth-child(3n) {
+  border-radius: 9999px;
+  height: var(--confetti-size);
+}
+
+.confetti__piece:nth-child(4n) {
+  height: calc(var(--confetti-size) * 0.7);
+  width: calc(var(--confetti-size) * 1.8);
+}
+
 .boat-card {
   align-items: center;
   background: #ffffff;
@@ -158,6 +190,14 @@ svg {
   white-space: nowrap;
 }
 
+.boat-card__countdown-value.is-digital {
+  font-family:
+    "SFMono-Regular", "Cascadia Mono", "Roboto Mono", "Liberation Mono", ui-monospace, monospace;
+  font-size: clamp(42px, 9vw, 54px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
 .boat-card__milestone {
   align-items: center;
   color: #464653;
@@ -266,11 +306,39 @@ svg {
     font-size: clamp(42px, 13vw, 54px);
   }
 
+  .boat-card__countdown-value.is-digital {
+    font-size: clamp(36px, 12vw, 48px);
+  }
+
   .boat-card__milestone {
     margin-top: 46px;
   }
 
   .boat-card__quote {
     margin-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti__piece {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0) rotate(var(--confetti-rotate));
+  }
+
+  8% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-drift), calc(100vh + 80px), 0)
+      rotate(calc(var(--confetti-rotate) + 540deg));
   }
 }
