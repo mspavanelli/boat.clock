@@ -1,13 +1,5 @@
 import type { DayPhase, WorkMode } from './time';
 
-const survivalMessages = [
-  'A CLT ainda não venceu o espírito humano.',
-  'Respira. Falta pouco para o sofá reconhecer seu talento.',
-  'Você está indo bem. O café também está tentando.',
-  'Cada minuto vencido é uma micro férias conquistada.',
-  'O expediente passa. A dignidade fica.',
-];
-
 const workingMessages: Record<Exclude<WorkMode, 'folga'>, string[]> = {
   presencial: [
     'Modo sobrevivência presencial ativado.',
@@ -44,20 +36,22 @@ const weekendMessages = [
   'Hoje não tem expediente. Só existe você e a gloriosa ausência de reuniões.',
 ];
 
-export function getSurvivalMessage(): string {
-  return randomFrom(survivalMessages);
-}
-
-export function getMessage(phase: DayPhase, mode: WorkMode, formattedTime?: string): string {
-  if (phase === 'weekend') return randomFrom(weekendMessages);
-  if (phase === 'after-work') return randomFrom(afterMessages);
+export function getMessage(
+  phase: DayPhase,
+  mode: WorkMode,
+  formattedTime?: string,
+  randomKey = Math.random(),
+): string {
+  if (phase === 'weekend') return pickFrom(weekendMessages, randomKey);
+  if (phase === 'after-work') return pickFrom(afterMessages, randomKey);
 
   const workMode = mode === 'folga' ? 'home-office' : mode;
   const source = phase === 'working' ? workingMessages[workMode] : beforeMessages[workMode];
 
-  return randomFrom(source).replace('{tempo}', formattedTime ?? 'um tantinho');
+  return pickFrom(source, randomKey).replace('{tempo}', formattedTime ?? 'um tantinho');
 }
 
-function randomFrom(messages: string[]): string {
-  return messages[Math.floor(Math.random() * messages.length)];
+function pickFrom(messages: string[], randomKey: number): string {
+  const normalizedKey = Math.abs(randomKey % 1);
+  return messages[Math.floor(normalizedKey * messages.length)];
 }
