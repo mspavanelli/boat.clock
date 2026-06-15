@@ -11,15 +11,12 @@ import { formatDurationHoursMinutes, getWorkStatus } from "./utils/time";
 import { getMessage } from "./utils/messages";
 
 function App() {
-  const [now, setNow] = useState(() => new Date("2023-06-21T08:00:00"));
+  const [now, setNow] = useState(() => new Date());
   const [messageKey, setMessageKey] = useState(() => Math.random());
   const hasMounted = useRef(false);
 
   useEffect(() => {
-    const timer = window.setInterval(
-      () => setNow(new Date("2023-06-21T17:41:00")),
-      1000,
-    );
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, []);
 
